@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUXMART — Fresh. Premium. Delivered.</title>
+<meta name="description" content="LUXMART is a premium grocery experience: fresh produce, organic selections and luxury essentials delivered to your door.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#FAF7F0;
+  --ivory-deep:#F1ECE1;
+  --green:#1F3D2B;
+  --green-soft:#274A34;
+  --sage:#4A6F52;
+  --copper:#C77B4C;
+  --copper-soft:#E3A777;
+  --charcoal:#221F1C;
+  --gold:#D4AF7A;
+  --line: rgba(34,31,28,0.12);
+  --shadow: 0 30px 60px -25px rgba(31,61,43,0.25);
+  --radius: 22px;
+  --serif: 'Fraunces', serif;
+  --sans: 'Inter', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--sans);
+  background:var(--ivory);
+  color:var(--charcoal);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%; display:block;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer; border:none; background:none;}
+.eyebrow{
+  font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--sage);
+}
+h1,h2,h3{font-family:var(--serif); font-weight:600; color:var(--green); letter-spacing:-0.01em;}
+.wrap{max-width:1280px; margin:0 auto; padding:0 40px;}
+@media (max-width:720px){ .wrap{padding:0 20px;} }
+
+/* ---------- NAV ---------- */
+header.nav{
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  background:rgba(250,247,240,0.78);
+  backdrop-filter:blur(18px) saturate(140%);
+  border-bottom:1px solid var(--line);
+  transition:.3s;
+}
+.nav-inner{
+  max-width:1280px; margin:0 auto; padding:16px 40px;
+  display:flex; align-items:center; gap:28px;
+}
+.logo{font-family:var(--serif); font-weight:700; font-size:22px; letter-spacing:.02em; color:var(--green); display:flex; align-items:center; gap:8px;}
+.logo svg{width:26px; height:26px;}
+.nav-links{display:flex; gap:26px; font-size:14px; font-weight:500; color:var(--charcoal); margin-left:10px;}
+.nav-links > div{position:relative; padding:8px 0;}
+.nav-links a{opacity:.85; transition:.2s;}
+.nav-links a:hover{opacity:1; color:var(--copper);}
+.mega{
+  position:absolute; top:100%; left:50%; transform:translateX(-50%) translateY(8px);
+  background:#fff; border:1px solid var(--line); border-radius:16px;
+  box-shadow:var(--shadow); padding:18px; display:grid; grid-template-columns:repeat(2,150px);
+  gap:6px 22px; opacity:0; visibility:hidden; transition:.25s;
+}
+.nav-links > div:hover .mega{opacity:1; visibility:visible; transform:translateX(-50%) translateY(0);}
+.mega a{display:block; font-size:13.5px; padding:6px 8px; border-radius:8px; opacity:.8;}
+.mega a:hover{background:var(--ivory-deep); opacity:1;}
+.nav-search{
+  flex:1; max-width:340px; display:flex; align-items:center; gap:8px;
+  background:#fff; border:1px solid var(--line); border-radius:100px; padding:9px 16px;
+}
+.nav-search input{border:none; outline:none; font-size:13.5px; width:100%; background:transparent; font-family:var(--sans);}
+.nav-icons{display:flex; align-items:center; gap:16px; margin-left:auto;}
+.nav-icons button{position:relative; color:var(--green); display:flex;}
+.nav-icons .badge{
+  position:absolute; top:-6px; right:-7px; background:var(--copper); color:#fff; font-size:10px;
+  border-radius:50%; width:16px; height:16px; display:flex; align-items:center; justify-content:center; font-family:var(--mono);
+  transition:.2s;
+}
+.icon-btn svg{width:20px; height:20px;}
+.icon-btn.wish-active svg{fill:var(--copper); stroke:var(--copper);}
+@media (max-width:980px){ .nav-links, .nav-search{display:none;} }
+
+/* ---------- HERO ---------- */
+.hero{ position:relative; padding:170px 0 0; overflow:hidden; }
+.hero-grid{
+  display:grid; grid-template-columns:1.05fr .95fr; gap:50px; align-items:center;
+  max-width:1280px; margin:0 auto; padding:0 40px 70px;
+}
+.hero h1{font-size:clamp(40px,5.6vw,68px); line-height:1.03; font-weight:600;}
+.hero h1 em{font-style:italic; color:var(--copper); font-weight:500;}
+.hero p.lead{font-size:17.5px; line-height:1.6; color:#534f49; max-width:480px; margin:22px 0 32px;}
+.hero-ctas{display:flex; gap:14px; align-items:center;}
+.btn{
+  padding:15px 30px; border-radius:100px; font-weight:600; font-size:14.5px; letter-spacing:.01em;
+  display:inline-flex; align-items:center; gap:8px; transition:.25s;
+}
+.btn-primary{background:var(--green); color:#fff; box-shadow:0 14px 30px -10px rgba(31,61,43,.55);}
+.btn-primary:hover{background:var(--green-soft); transform:translateY(-2px);}
+.btn-ghost{border:1.5px solid var(--line); color:var(--green);}
+.btn-ghost:hover{border-color:var(--green); background:#fff;}
+.hero-stats{display:flex; gap:36px; margin-top:46px;}
+.hero-stats div b{display:block; font-family:var(--serif); font-size:26px; color:var(--green);}
+.hero-stats div span{font-size:12px; color:#7a756c; font-family:var(--mono); letter-spacing:.04em;}
+
+.hero-art{position:relative; height:560px;}
+.hero-art img{ position:absolute; border-radius:26px; object-fit:cover; box-shadow:var(--shadow); }
+.hero-art .main{width:78%; height:88%; top:0; right:0;}
+.hero-art .float-card{
+  position:absolute; background:rgba(255,255,255,0.85); backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,0.6); border-radius:18px; padding:14px 16px;
+  box-shadow:0 20px 40px -18px rgba(31,61,43,.35); display:flex; gap:12px; align-items:center;
+  animation:float 6s ease-in-out infinite;
+}
+.hero-art .float1{left:-10px; bottom:60px; animation-delay:0s;}
+.hero-art .float2{left:10%; top:-10px; animation-delay:1.4s;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.float-card img{width:46px; height:46px; border-radius:12px;}
+.float-card .fc-title{font-weight:600; font-size:13px; color:var(--green);}
+.float-card .fc-sub{font-size:11.5px; color:var(--sage); font-family:var(--mono);}
+
+/* ---------- PROVENANCE TICKER ---------- */
+.ticker{ background:var(--green); color:var(--ivory); padding:14px 0; overflow:hidden; position:relative; border-top:1px solid rgba(255,255,255,.08); border-bottom:1px solid rgba(255,255,255,.08); }
+.ticker-track{display:flex; gap:48px; white-space:nowrap; animation:scrollTicker 38s linear infinite;}
+.ticker:hover .ticker-track{animation-play-state:paused;}
+.ticker-item{display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:12.5px; letter-spacing:.02em;}
+.ticker-item .dot{width:6px; height:6px; border-radius:50%; background:var(--copper);}
+.ticker-item b{color:#fff; font-family:var(--sans); font-weight:600;}
+@keyframes scrollTicker{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+
+/* ---------- SECTION GENERIC ---------- */
+section{padding:100px 0;}
+.section-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:48px; gap:20px; flex-wrap:wrap;}
+.section-head h2{font-size:clamp(28px,3.4vw,40px);}
+.section-head p{color:#6b665e; max-width:420px; font-size:15px; line-height:1.6;}
+.reveal{opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease;}
+.reveal.in{opacity:1; transform:translateY(0);}
+
+/* ---------- CATEGORIES ---------- */
+.cat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+.cat-card{
+  position:relative; border-radius:var(--radius); overflow:hidden; height:280px; box-shadow:var(--shadow);
+  transition:.4s cubic-bezier(.2,.8,.2,1); cursor:pointer; display:block;
+}
+.cat-card:hover{transform:translateY(-8px);}
+.cat-card img{width:100%; height:100%; object-fit:cover; transition:.6s;}
+.cat-card:hover img{transform:scale(1.08);}
+.cat-card::after{content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(31,61,43,0) 35%, rgba(20,30,22,.78) 100%);}
+.cat-label{position:absolute; left:22px; bottom:20px; color:#fff; z-index:2;}
+.cat-label .eyebrow{color:var(--gold);}
+.cat-label h3{color:#fff; font-size:21px; margin-top:4px;}
+.cat-arrow{
+  position:absolute; right:18px; bottom:18px; z-index:2; width:38px; height:38px; border-radius:50%;
+  background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4); display:flex; align-items:center; justify-content:center;
+  color:#fff; transition:.3s; backdrop-filter:blur(6px);
+}
+.cat-card:hover .cat-arrow{background:var(--copper); transform:translateX(4px) rotate(0deg);}
+.cat-arrow svg{width:16px; height:16px;}
+@media (max-width:980px){.cat-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:620px){.cat-grid{grid-template-columns:1fr;}}
+
+/* ---------- PRODUCTS ---------- */
+.prod-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+.prod-card{
+  background:#fff; border-radius:18px; border:1px solid var(--line); padding:16px; position:relative;
+  transition:.3s; box-shadow:0 1px 0 rgba(0,0,0,.02);
+}
+.prod-card:hover{box-shadow:var(--shadow); transform:translateY(-6px); border-color:transparent;}
+.prod-img{position:relative; border-radius:14px; overflow:hidden; aspect-ratio:1/1; background:var(--ivory-deep); margin-bottom:14px; cursor:pointer;}
+.prod-img img{width:100%; height:100%; object-fit:cover; transition:.5s;}
+.prod-img:hover img{transform:scale(1.06);}
+.quickview-hint{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center; opacity:0; transition:.25s;
+  background:rgba(31,61,43,.12);
+}
+.prod-img:hover .quickview-hint{opacity:1;}
+.quickview-hint span{background:rgba(255,255,255,.92); padding:8px 16px; border-radius:100px; font-size:12px; font-weight:600; color:var(--green);}
+.badge-discount{position:absolute; top:10px; left:10px; background:var(--copper); color:#fff; font-size:11px; font-weight:700; padding:4px 9px; border-radius:100px; z-index:2;}
+.wish-btn{position:absolute; top:10px; right:10px; width:32px; height:32px; border-radius:50%; background:rgba(255,255,255,.9); display:flex; align-items:center; justify-content:center; transition:.2s; z-index:2;}
+.wish-btn:hover{background:#fff; transform:scale(1.1);}
+.wish-btn svg{width:16px; height:16px; color:var(--green); transition:.2s;}
+.wish-btn.active svg{fill:var(--copper); stroke:var(--copper);}
+.prod-card .pname{font-weight:600; font-size:14.5px; color:var(--charcoal); margin-bottom:4px;}
+.stars{display:flex; align-items:center; gap:4px; margin-bottom:8px;}
+.stars svg{width:13px; height:13px; color:var(--copper);}
+.stars span{font-size:11.5px; color:#8a857c; font-family:var(--mono); margin-left:4px;}
+.price-row{display:flex; align-items:center; justify-content:space-between; margin-top:10px;}
+.price{font-family:var(--mono); font-weight:600; color:var(--green); font-size:15.5px;}
+.price del{color:#b3aea5; font-weight:400; font-size:12.5px; margin-right:6px;}
+.add-btn{
+  width:36px; height:36px; border-radius:50%; background:var(--green); color:#fff; display:flex; align-items:center; justify-content:center;
+  transition:.25s;
+}
+.add-btn:hover{background:var(--copper); transform:rotate(90deg);}
+.add-btn svg{width:16px; height:16px;}
+.add-btn.added{background:var(--sage);}
+@media (max-width:980px){.prod-grid{grid-template-columns:repeat(2,1fr);}}
+
+/* ---------- AI SEARCH ---------- */
+.ai-section{
+  background:linear-gradient(135deg, var(--green) 0%, #16291c 100%); border-radius:32px; padding:64px; color:var(--ivory);
+  display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; position:relative; overflow:hidden;
+}
+.ai-section::before{ content:''; position:absolute; width:480px; height:480px; border-radius:50%; background:radial-gradient(circle, rgba(212,175,122,.18), transparent 70%); top:-160px; right:-160px; }
+.ai-section h2{color:#fff;}
+.ai-section p{color:rgba(250,247,240,.7); margin:16px 0 28px; max-width:420px; font-size:15px; line-height:1.6;}
+.ai-feats{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+.ai-feat{display:flex; gap:12px; align-items:flex-start; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:14px;}
+.ai-feat svg{width:20px; height:20px; color:var(--gold); flex-shrink:0;}
+.ai-feat span{font-size:13px; font-weight:500; line-height:1.4;}
+.ai-visual{ background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.15); border-radius:22px; padding:26px; backdrop-filter:blur(10px); }
+.ai-bar{display:flex; align-items:center; gap:10px; background:rgba(255,255,255,.1); border-radius:100px; padding:13px 18px; margin-bottom:18px;}
+.ai-bar svg{width:18px; height:18px; color:var(--gold);}
+.ai-bar span{font-family:var(--mono); font-size:13px; color:rgba(255,255,255,.7);}
+.ai-suggest{display:flex; flex-wrap:wrap; gap:8px;}
+.ai-suggest span{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); padding:7px 13px; border-radius:100px; font-size:12px; cursor:pointer; transition:.2s;}
+.ai-suggest span:hover{background:var(--gold); color:var(--green); border-color:var(--gold);}
+@media (max-width:880px){.ai-section{grid-template-columns:1fr; padding:36px;}}
+
+/* ---------- DEALS ---------- */
+.deals-banner{
+  display:flex; justify-content:space-between; align-items:center; background:var(--ivory-deep);
+  border-radius:22px; padding:28px 36px; margin-bottom:36px; flex-wrap:wrap; gap:18px;
+}
+.countdown{display:flex; gap:10px;}
+.countdown div{background:var(--green); color:#fff; border-radius:12px; padding:10px 14px; text-align:center; min-width:58px;}
+.countdown div b{display:block; font-family:var(--mono); font-size:20px;}
+.countdown div span{font-size:9.5px; letter-spacing:.06em; opacity:.7;}
+.deal-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+.deal-card{
+  background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; display:flex; gap:16px; padding:16px;
+  align-items:center; transition:.3s;
+}
+.deal-card:hover{box-shadow:var(--shadow); transform:translateY(-4px);}
+.deal-card img{width:84px; height:84px; border-radius:12px; object-fit:cover;}
+.deal-card h4{font-size:14.5px; color:var(--charcoal); margin-bottom:4px;}
+.deal-tag{font-size:11px; color:var(--copper); font-family:var(--mono); font-weight:600;}
+.deal-add{margin-left:auto; flex-shrink:0;}
+@media (max-width:880px){.deal-grid{grid-template-columns:1fr;}}
+
+/* ---------- MEMBERSHIP ---------- */
+.tiers{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+.tier-card{ border-radius:24px; padding:36px 30px; border:1px solid var(--line); background:#fff; position:relative; transition:.3s; }
+.tier-card.gold{ background:linear-gradient(160deg, var(--green) 0%, #16291c 100%); color:#fff; transform:scale(1.03); box-shadow:var(--shadow); border:none; }
+.tier-card:hover{transform:translateY(-6px);}
+.tier-card.gold:hover{transform:scale(1.03) translateY(-6px);}
+.tier-card .tname{font-family:var(--serif); font-size:22px; color:var(--green); margin-bottom:6px;}
+.tier-card.gold .tname{color:var(--gold);}
+.tier-card .tprice{font-family:var(--mono); font-size:30px; font-weight:600; margin:14px 0 22px;}
+.tier-card .tprice span{font-size:13px; font-weight:400; opacity:.6;}
+.tier-card ul{list-style:none; display:flex; flex-direction:column; gap:12px; margin-bottom:26px;}
+.tier-card li{display:flex; gap:10px; font-size:13.5px; align-items:flex-start;}
+.tier-card li svg{width:16px; height:16px; color:var(--copper); flex-shrink:0; margin-top:1px;}
+.tier-card.gold li svg{color:var(--gold);}
+.tier-cta{width:100%; text-align:center; border-radius:100px; padding:13px; font-weight:600; font-size:14px; background:var(--green); color:#fff; display:block;}
+.tier-card.gold .tier-cta{background:var(--gold); color:var(--green);}
+@media (max-width:980px){.tiers{grid-template-columns:1fr;} .tier-card.gold{transform:none;}}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--green); color:rgba(250,247,240,.78); padding:70px 0 30px; margin-top:40px;}
+.foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:50px; border-bottom:1px solid rgba(255,255,255,.1);}
+.foot-grid h4{color:#fff; font-size:13px; letter-spacing:.06em; text-transform:uppercase; font-family:var(--mono); margin-bottom:16px;}
+.foot-grid a{display:block; font-size:13.5px; margin-bottom:10px; opacity:.8;}
+.foot-grid a:hover{opacity:1; color:var(--gold);}
+.foot-bottom{display:flex; justify-content:space-between; padding-top:24px; font-size:12.5px; flex-wrap:wrap; gap:10px;}
+@media (max-width:880px){.foot-grid{grid-template-columns:1fr 1fr;}}
+
+/* nav state pages (simple hash router) */
+.page{display:none;}
+.page.active{display:block;}
+#home{display:block;}
+
+.skip-link{position:absolute; left:-9999px;}
+.skip-link:focus{left:10px; top:10px; background:#fff; padding:8px; z-index:2000;}
+
+.breadcrumb{font-family:var(--mono); font-size:12px; color:var(--sage); margin-bottom:18px; display:flex; gap:8px; align-items:center;}
+.breadcrumb a{color:var(--sage); cursor:pointer;}
+.breadcrumb a:hover{color:var(--copper);}
+
+/* ---------- CART DRAWER ---------- */
+.overlay{ position:fixed; inset:0; background:rgba(20,25,20,.45); backdrop-filter:blur(2px); opacity:0; visibility:hidden; transition:.35s; z-index:1400; }
+.overlay.show{opacity:1; visibility:visible;}
+.drawer{
+  position:fixed; top:0; right:0; height:100%; width:420px; max-width:92vw; background:var(--ivory); z-index:1500;
+  transform:translateX(100%); transition:.4s cubic-bezier(.2,.8,.2,1); display:flex; flex-direction:column;
+  box-shadow:-30px 0 60px -20px rgba(0,0,0,.3);
+}
+.drawer.show{transform:translateX(0);}
+.drawer-head{display:flex; justify-content:space-between; align-items:center; padding:24px 26px; border-bottom:1px solid var(--line);}
+.drawer-head h3{font-size:19px;}
+.drawer-close{width:34px; height:34px; border-radius:50%; background:var(--ivory-deep); display:flex; align-items:center; justify-content:center;}
+.drawer-close svg{width:16px; height:16px;}
+.drawer-items{flex:1; overflow-y:auto; padding:20px 26px; display:flex; flex-direction:column; gap:16px;}
+.drawer-empty{text-align:center; color:#9a958c; padding:60px 20px; font-size:14px;}
+.drawer-item{display:flex; gap:14px; align-items:center;}
+.drawer-item img{width:64px; height:64px; border-radius:12px; object-fit:cover; flex-shrink:0;}
+.drawer-item .di-name{font-size:13.5px; font-weight:600; margin-bottom:4px;}
+.drawer-item .di-price{font-family:var(--mono); font-size:13px; color:var(--sage);}
+.qty-ctrl{display:flex; align-items:center; gap:8px; margin-top:8px;}
+.qty-ctrl button{width:22px; height:22px; border-radius:50%; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:13px;}
+.qty-ctrl span{font-family:var(--mono); font-size:13px; min-width:16px; text-align:center;}
+.di-remove{margin-left:auto; color:#b3aea5; flex-shrink:0;}
+.di-remove svg{width:16px; height:16px;}
+.drawer-foot{padding:22px 26px; border-top:1px solid var(--line);}
+.drawer-total{display:flex; justify-content:space-between; font-family:var(--mono); font-weight:600; color:var(--green); font-size:17px; margin-bottom:16px;}
+
+/* ---------- TOASTS ---------- */
+.toast-wrap{position:fixed; bottom:24px; left:24px; z-index:2000; display:flex; flex-direction:column; gap:10px;}
+.toast{
+  background:var(--green); color:#fff; padding:14px 20px; border-radius:14px; display:flex; align-items:center; gap:10px;
+  font-size:13.5px; box-shadow:var(--shadow); transform:translateX(-120%); transition:.35s cubic-bezier(.2,.8,.2,1); opacity:0;
+}
+.toast.show{transform:translateX(0); opacity:1;}
+.toast svg{width:16px; height:16px; color:var(--gold); flex-shrink:0;}
+
+/* ---------- QUICK VIEW MODAL ---------- */
+.modal-overlay{ position:fixed; inset:0; background:rgba(20,25,20,.55); backdrop-filter:blur(4px); z-index:1600; opacity:0; visibility:hidden; transition:.3s; display:flex; align-items:center; justify-content:center; padding:24px; }
+.modal-overlay.show{opacity:1; visibility:visible;}
+.modal-box{
+  background:#fff; border-radius:26px; max-width:760px; width:100%; display:grid; grid-template-columns:1fr 1fr;
+  overflow:hidden; transform:scale(.94); transition:.3s; box-shadow:0 60px 100px -30px rgba(0,0,0,.4);
+}
+.modal-overlay.show .modal-box{transform:scale(1);}
+.modal-img{height:100%; min-height:340px;}
+.modal-img img{width:100%; height:100%; object-fit:cover;}
+.modal-info{padding:34px; display:flex; flex-direction:column;}
+.modal-close{position:absolute; top:16px; right:16px; width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.85); display:flex; align-items:center; justify-content:center; z-index:2;}
+.modal-info h3{font-size:24px; margin:10px 0 6px;}
+.modal-info .price{font-size:20px; margin:14px 0;}
+.modal-info p.desc{font-size:13.5px; color:#6b665e; line-height:1.6; margin-bottom:18px;}
+.modal-info .btn{justify-content:center;}
+
+@media (max-width:680px){
+  .modal-box{grid-template-columns:1fr;}
+  .modal-img{min-height:200px;}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#home" onclick="goPage('home')">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 8L12 3l8 5v9a2 2 0 01-2 2H6a2 2 0 01-2-2V8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 21v-6h6v6" stroke="currentColor" stroke-width="1.6"/></svg>
+      LUXMART
+    </a>
+    <nav class="nav-links">
+      <div><a href="#categories" onclick="goPage('categories')">Categories</a>
+        <div class="mega">
+          <a onclick="showCategory('fruits')">Fresh Fruits</a><a onclick="showCategory('vegetables')">Vegetables</a>
+          <a onclick="showCategory('dairy')">Dairy</a><a onclick="showCategory('bakery')">Bakery</a>
+          <a onclick="showCategory('beverages')">Beverages</a><a onclick="showCategory('snacks')">Snacks</a>
+          <a onclick="showCategory('frozen')">Frozen Foods</a><a onclick="showCategory('organic')">Organic</a>
+          <a onclick="showCategory('personal')">Personal Care</a><a onclick="showCategory('household')">Household</a>
+        </div>
+      </div>
+      <a href="#deals" onclick="goPage('deals')">Deals</a>
+      <a href="#delivery" onclick="goPage('delivery')">Delivery</a>
+      <a href="#membership" onclick="goPage('membership')">Membership</a>
+      <a href="#contact" onclick="goPage('contact')">Contact</a>
+    </nav>
+    <div class="nav-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7a756c" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="text" placeholder="Search heirloom tomatoes, oat milk…">
+    </div>
+    <div class="nav-icons">
+      <button class="icon-btn" aria-label="Location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-7.4 7-12a7 7 0 10-14 0c0 4.6 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg></button>
+      <button class="icon-btn" id="wishNavBtn" aria-label="Wishlist" onclick="toggleWishToast()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-8-4.8-8-11a5 5 0 019-3 5 5 0 019 3c0 6.2-8 11-8 11z"/></svg></button>
+      <button class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c1.2-3.8 4.2-5.6 7-5.6s5.8 1.8 7 5.6"/></svg></button>
+      <button class="icon-btn" aria-label="Cart" onclick="openDrawer()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2.5 3h2.4l2.4 12.2a2 2 0 002 1.6h8.8a2 2 0 002-1.6l1.6-8.4H6"/></svg>
+        <span class="badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HOME ================= -->
+<div class="page active" id="home">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Member-only sourcing · 14 markets</p>
+        <h1>Grocery, raised to<br><em>an art form.</em></h1>
+        <p class="lead">Heirloom produce, small-batch dairy and pantry staples — selected by our buyers, traced to the farm, and delivered the same day, in season, every season.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#categories" onclick="goPage('categories')">
+            Shop Now
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#categories" onclick="goPage('categories')">Explore Categories</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>240+</b><span>PARTNER FARMS</span></div>
+          <div><b>30 MIN</b><span>EXPRESS DELIVERY</span></div>
+          <div><b>4.9 / 5</b><span>62K REVIEWS</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img class="main" src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=900&auto=format&fit=crop" alt="Premium produce display">
+        <div class="float-card float1">
+          <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?q=80&w=200&auto=format&fit=crop" alt="Heirloom tomatoes">
+          <div><div class="fc-title">Heirloom Tomatoes</div><div class="fc-sub">Harvested today · Sonoma</div></div>
+        </div>
+        <div class="float-card float2">
+          <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?q=80&w=200&auto=format&fit=crop" alt="Delivery driver">
+          <div><div class="fc-title">On its way</div><div class="fc-sub">ETA 18 min</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-label="Today's harvest provenance">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <section class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Shop by department</p>
+        <h2>Featured categories</h2>
+      </div>
+      <p>Six departments, each curated by a dedicated buyer who tastes, tests and rejects before anything reaches your basket. Click any department to browse its full range.</p>
+    </div>
+    <div class="cat-grid" id="homeCatGrid"></div>
+  </section>
+
+  <section class="wrap">
+    <div class="section-head reveal">
+      <div><p class="eyebrow">This week's table</p><h2>Best sellers</h2></div>
+      <p>The eight items our members reorder most — measured, not guessed, from last week's baskets.</p>
+    </div>
+    <div class="prod-grid" id="prodGrid"></div>
+  </section>
+
+  <section class="wrap">
+    <div class="ai-section reveal">
+      <div>
+        <p class="eyebrow" style="color:var(--gold)">LUXMART Intelligence</p>
+        <h2>Ask the pantry<br>anything.</h2>
+        <p>Type, speak or scan — our assistant reads your basket history and the season to recommend what's actually worth buying this week.</p>
+        <div class="ai-feats">
+          <div class="ai-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Instant search</span></div>
+          <div class="ai-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 1v11M8 7a4 4 0 008 0M5 11a7 7 0 0014 0M12 18v4"/></svg><span>Voice search</span></div>
+          <div class="ai-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M4 12h16" stroke-dasharray="2 2"/></svg><span>Barcode scanner</span></div>
+          <div class="ai-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg><span>Smart picks</span></div>
+        </div>
+      </div>
+      <div class="ai-visual">
+        <div class="ai-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 1v11M8 7a4 4 0 008 0M5 11a7 7 0 0014 0M12 18v4"/></svg><span>"something light, serves four, under 30 minutes"</span></div>
+        <div class="ai-suggest">
+          <span>Lemon ricotta orzo</span><span>Heirloom tomato salad</span><span>Pan-seared trout</span><span>Charred corn risotto</span><span>Frequently bought together</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="deals-banner reveal">
+      <div>
+        <p class="eyebrow">Flash sale ends in</p>
+        <h2 style="font-size:24px;">Today's Offers</h2>
+      </div>
+      <div class="countdown" id="countdown">
+        <div><b id="cdH">06</b><span>HRS</span></div>
+        <div><b id="cdM">42</b><span>MIN</span></div>
+        <div><b id="cdS">17</b><span>SEC</span></div>
+      </div>
+    </div>
+    <div class="deal-grid" id="dealGrid"></div>
+  </section>
+
+  <section class="wrap">
+    <div class="section-head reveal">
+      <div><p class="eyebrow">LUXMART Circle</p><h2>Membership built for how you shop</h2></div>
+      <p>Three tiers. Every one includes free delivery above your tier's threshold and first access to limited harvests.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier-card reveal">
+        <p class="tname">Silver</p>
+        <div class="tprice">₹0 <span>/ forever</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Standard delivery rates</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Reward points on every order</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Birthday offer</li>
+        </ul>
+        <a class="tier-cta" href="#membership" onclick="goPage('membership')">Join Free</a>
+      </div>
+      <div class="tier-card gold reveal">
+        <p class="tname">Gold</p>
+        <div class="tprice">₹499 <span>/ month</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Free delivery, no minimum</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Early access to limited harvests</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>2x reward points</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Priority delivery slots</li>
+        </ul>
+        <a class="tier-cta" href="#membership" onclick="goPage('membership')">Go Gold</a>
+      </div>
+      <div class="tier-card reveal">
+        <p class="tname">Platinum</p>
+        <div class="tprice">₹999 <span>/ month</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Everything in Gold</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Dedicated VIP concierge</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>3x reward points</li>
+        </ul>
+        <a class="tier-cta" href="#membership" onclick="goPage('membership')">Go Platinum</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= CATEGORIES PAGE (index) ================= -->
+<div class="page" id="categories">
+  <section class="wrap" style="padding-top:160px;">
+    <p class="eyebrow">Browse</p>
+    <h2 style="margin-bottom:30px;">All Categories</h2>
+    <div class="cat-grid" id="allCatGrid"></div>
+  </section>
+</div>
+
+<!-- ================= SINGLE CATEGORY PRODUCT PAGE ================= -->
+<div class="page" id="category-page">
+  <section class="wrap" style="padding-top:160px;">
+    <div class="breadcrumb"><a onclick="goPage('home')">Home</a> / <a onclick="goPage('categories')">Categories</a> / <span id="catBreadCurrent">—</span></div>
+    <div class="hero-grid" style="grid-template-columns:1fr 1.3fr; align-items:center; margin-bottom:50px; padding:0;">
+      <div style="border-radius:26px; overflow:hidden; height:220px; box-shadow:var(--shadow);">
+        <img id="catHeroImg" src="" alt="" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+      <div>
+        <p class="eyebrow" id="catEyebrow">Department</p>
+        <h2 id="catTitle" style="font-size:34px;">—</h2>
+        <p style="color:#6b665e; font-size:14.5px; margin-top:10px;" id="catDesc">—</p>
+      </div>
+    </div>
+    <div class="prod-grid" id="catProdGrid"></div>
+  </section>
+</div>
+
+<!-- ================= DEALS PAGE ================= -->
+<div class="page" id="deals">
+  <section class="wrap" style="padding-top:160px;">
+    <p class="eyebrow">Save today</p>
+    <h2 style="margin-bottom:30px;">Deals &amp; Offers</h2>
+    <div class="deals-banner">
+      <div><p class="eyebrow">Flash sale ends in</p><h2 style="font-size:24px;">Today's Offers</h2></div>
+      <div class="countdown"><div><b id="cdH2">06</b><span>HRS</span></div><div><b id="cdM2">42</b><span>MIN</span></div><div><b id="cdS2">17</b><span>SEC</span></div></div>
+    </div>
+    <div class="deal-grid" id="dealGridFull"></div>
+  </section>
+</div>
+
+<!-- ================= DELIVERY PAGE ================= -->
+<div class="page" id="delivery">
+  <section class="wrap" style="padding-top:160px;">
+    <div class="hero-grid" style="align-items:center;">
+      <div>
+        <p class="eyebrow">How it arrives</p>
+        <h1 style="font-size:42px;">Delivery, on your terms.</h1>
+        <p class="lead">From a scheduled weekly order to a 30-minute emergency dinner-party fix, choose the speed that matches the moment.</p>
+        <div class="ai-feats" style="grid-template-columns:1fr 1fr; max-width:480px;">
+          <div class="ai-feat" style="background:var(--ivory-deep); border-color:var(--line); color:var(--charcoal);"><svg viewBox="0 0 24 24" fill="none" stroke="var(--copper)" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span>Same day delivery</span></div>
+          <div class="ai-feat" style="background:var(--ivory-deep); border-color:var(--line); color:var(--charcoal);"><svg viewBox="0 0 24 24" fill="none" stroke="var(--copper)" stroke-width="1.7"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>30 min express</span></div>
+          <div class="ai-feat" style="background:var(--ivory-deep); border-color:var(--line); color:var(--charcoal);"><svg viewBox="0 0 24 24" fill="none" stroke="var(--copper)" stroke-width="1.7"><path d="M12 21s7-7.4 7-12a7 7 0 10-14 0c0 4.6 7 12 7 12z"/></svg><span>Live tracking</span></div>
+          <div class="ai-feat" style="background:var(--ivory-deep); border-color:var(--line); color:var(--charcoal);"><svg viewBox="0 0 24 24" fill="none" stroke="var(--copper)" stroke-width="1.7"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg><span>Scheduled delivery</span></div>
+        </div>
+      </div>
+      <div class="hero-art" style="height:420px;">
+        <img class="main" src="https://images.unsplash.com/photo-1601598851547-4137b04d99e7?q=80&w=900&auto=format&fit=crop" alt="Delivery rider">
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= MEMBERSHIP PAGE ================= -->
+<div class="page" id="membership">
+  <section class="wrap" style="padding-top:160px;">
+    <p class="eyebrow">LUXMART Circle</p>
+    <h2 style="margin-bottom:30px;">Choose your tier</h2>
+    <div class="tiers">
+      <div class="tier-card">
+        <p class="tname">Silver</p>
+        <div class="tprice">₹0 <span>/ forever</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Standard delivery rates</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Reward points</li>
+        </ul>
+        <a class="tier-cta" href="#">Join Free</a>
+      </div>
+      <div class="tier-card gold">
+        <p class="tname">Gold</p>
+        <div class="tprice">₹499 <span>/ month</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Free delivery, no minimum</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Early access offers</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>2x reward points</li>
+        </ul>
+        <a class="tier-cta" href="#">Go Gold</a>
+      </div>
+      <div class="tier-card">
+        <p class="tname">Platinum</p>
+        <div class="tprice">₹999 <span>/ month</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>VIP concierge support</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>3x reward points</li>
+        </ul>
+        <a class="tier-cta" href="#">Go Platinum</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= CONTACT PAGE ================= -->
+<div class="page" id="contact">
+  <section class="wrap" style="padding-top:160px; max-width:760px;">
+    <p class="eyebrow">We're here</p>
+    <h2 style="margin-bottom:24px;">Contact LUXMART</h2>
+    <form onsubmit="event.preventDefault(); showToast('Message sent — our care team will reply within the day.'); this.reset();" style="display:flex; flex-direction:column; gap:14px;">
+      <input required placeholder="Your name" style="padding:14px 18px; border-radius:12px; border:1px solid var(--line); font-family:inherit;">
+      <input required type="email" placeholder="Email address" style="padding:14px 18px; border-radius:12px; border:1px solid var(--line); font-family:inherit;">
+      <textarea required placeholder="How can we help?" rows="5" style="padding:14px 18px; border-radius:12px; border:1px solid var(--line); font-family:inherit;"></textarea>
+      <button class="btn btn-primary" style="align-self:flex-start;" type="submit">Send message</button>
+    </form>
+  </section>
+</div>
+
+<!-- ================= CART PAGE ================= -->
+<div class="page" id="cart">
+  <section class="wrap" style="padding-top:160px; max-width:760px;">
+    <p class="eyebrow">Your basket</p>
+    <h2 style="margin-bottom:24px;">Cart</h2>
+    <div id="cartPageItems" style="display:flex; flex-direction:column; gap:14px;"></div>
+    <div style="display:flex; justify-content:space-between; margin-top:26px; font-family:var(--mono); font-size:18px; font-weight:600; color:var(--green);">
+      <span>Total</span><span id="cartPageTotal">₹0</span>
+    </div>
+    <button class="btn btn-primary" style="margin-top:20px;" onclick="showToast('Order placed — thank you! A confirmation is on its way.')">Checkout</button>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <a class="logo" style="color:#fff;" href="#home" onclick="goPage('home')">LUXMART</a>
+      <p style="margin-top:14px; font-size:13.5px; max-width:280px; line-height:1.6;">Fresh. Premium. Delivered. A grocery experience built around provenance, not just inventory.</p>
+    </div>
+    <div><h4>Shop</h4><a href="#categories" onclick="goPage('categories')">Categories</a><a href="#deals" onclick="goPage('deals')">Deals</a><a href="#membership" onclick="goPage('membership')">Membership</a></div>
+    <div><h4>Company</h4><a href="#">About</a><a href="#">Blog</a><a href="#">Store Locations</a></div>
+    <div><h4>Support</h4><a href="#contact" onclick="goPage('contact')">Contact</a><a href="#delivery" onclick="goPage('delivery')">Delivery</a><a href="#">FAQ</a></div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 LUXMART. All rights reserved.</span>
+    <span>Made for people who taste the difference.</span>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay" onclick="closeAllOverlays()"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Your basket</h3>
+    <button class="drawer-close" onclick="closeDrawer()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div class="drawer-total"><span>Total</span><span id="drawerTotal">₹0</span></div>
+    <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="closeDrawer(); goPage('cart');">Go to checkout</button>
+  </div>
+</aside>
+
+<!-- QUICK VIEW MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this) closeModal()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="modal-img"><img id="modalImg" src="" alt=""></div>
+    <div class="modal-info">
+      <p class="eyebrow" id="modalEyebrow">Product</p>
+      <h3 id="modalName">—</h3>
+      <div class="stars" id="modalStars"></div>
+      <p class="desc" id="modalDesc">—</p>
+      <div class="price" id="modalPrice">—</div>
+      <button class="btn btn-primary" id="modalAddBtn">Add to cart</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+/* ===================== DATA ===================== */
+const categories = {
+  fruits:{ title:"Fresh Fruits", eyebrow:"01 · Orchard", desc:"Tree-ripened and hand-picked, flown or trucked in within 48 hours of harvest.",
+    img:"https://images.unsplash.com/photo-1619566636858-adf3ef46400b?q=80&w=900&auto=format&fit=crop",
+    products:[
+      ["Organic Apples","https://images.unsplash.com/photo-1567306301408-9b74779a11af?q=80&w=500&auto=format&fit=crop",4.8,"312","₹180","₹220",18],
+      ["Premium Bananas","https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?q=80&w=500&auto=format&fit=crop",4.6,"204","₹90",null,null],
+      ["Alphonso Mangoes","https://images.unsplash.com/photo-1591073113125-e46713c829ed?q=80&w=500&auto=format&fit=crop",4.9,"388","₹450","₹520",13],
+      ["Seedless Grapes","https://images.unsplash.com/photo-1599819177626-09b6c1a64c5e?q=80&w=500&auto=format&fit=crop",4.5,"122","₹160",null,null],
+      ["Fresh Strawberries","https://images.unsplash.com/photo-1518635017498-87f514b751ba?q=80&w=500&auto=format&fit=crop",4.7,"176","₹220","₹260",15],
+      ["Sweet Oranges","https://images.unsplash.com/photo-1611080626919-7cf5a9dfa5e5?q=80&w=500&auto=format&fit=crop",4.4,"98","₹110",null,null],
+      ["Kiwi, pack of 4","https://images.unsplash.com/photo-1610397648930-477b8c7f0944?q=80&w=500&auto=format&fit=crop",4.6,"84","₹190",null,null],
+      ["Dragon Fruit","https://images.unsplash.com/photo-1527325678964-54921661f888?q=80&w=500&auto=format&fit=crop",4.3,"55","₹210","₹250",16]
+    ]},
+  vegetables:{ title:"Organic Vegetables", eyebrow:"02 · Field", desc:"Soil-grown, pesticide-free vegetables from farms within 300km of our distribution centers.",
+    img:"https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=900&auto=format&fit=crop",
+    products:[
+      ["Heirloom Tomatoes","https://images.unsplash.com/photo-1610832958506-aa56368176cf?q=80&w=500&auto=format&fit=crop",4.9,"267","₹240",null,null],
+      ["Baby Spinach","https://images.unsplash.com/photo-1576045057995-568f588f82fb?q=80&w=500&auto=format&fit=crop",4.6,"140","₹70",null,null],
+      ["Bell Peppers Mix","https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?q=80&w=500&auto=format&fit=crop",4.5,"118","₹150","₹180",17],
+      ["Broccoli","https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?q=80&w=500&auto=format&fit=crop",4.4,"92","₹95",null,null],
+      ["Carrots, 500g","https://images.unsplash.com/photo-1582515073490-39981397c445?q=80&w=500&auto=format&fit=crop",4.3,"77","₹60",null,null],
+      ["Avocados, pack of 3","https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?q=80&w=500&auto=format&fit=crop",4.8,"203","₹280","₹320",13],
+      ["Mushrooms, 200g","https://images.unsplash.com/photo-1504545102780-26774c1bb073?q=80&w=500&auto=format&fit=crop",4.5,"66","₹130",null,null],
+      ["Zucchini","https://images.unsplash.com/photo-1583687355032-ac2d3cd6d6e1?q=80&w=500&auto=format&fit=crop",4.2,"40","₹85",null,null]
+    ]},
+  dairy:{ title:"Dairy Products", eyebrow:"03 · Creamery", desc:"Small-batch milk, cheese and yoghurt from grass-fed herds, bottled within 24 hours.",
+    img:"https://images.unsplash.com/photo-1628088062854-d1870b4553da?q=80&w=900&auto=format&fit=crop",
+    products:[
+      ["Fresh Milk, 1L","https://images.unsplash.com/photo-1550583724-b2692b85b150?q=80&w=500&auto=format&fit=crop",4.9,"540","₹78",null,null],
+      ["Imported Cheese","https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?q=80&w=500&auto=format&fit=crop",4.8,"96","₹640",null,null],
+      ["Greek Yoghurt","https://images.unsplash.com/photo-1488477181946-6428a0291777?q=80&w=500&auto=format&fit=crop",4.7,"188","₹150","₹175",14],
+      ["Burrata, 200g","https://images.unsplash.com/photo-1571212515416-fef01fc43637?q=80&w=500&auto=format&fit=crop",4.9,"61","₹420",null,null],
+      ["Salted Butter","https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?q=80&w=500&auto=format&fit=crop",4.6,"134","₹210",null,null],
+      ["Paneer, 250g","https://images.unsplash.com/photo-1631452180539-96aca7d48617?q=80&w=500&auto=format&fit=crop",4.5,"99","₹110",null,null],
+      ["Free-range Eggs (12)","https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?q=80&w=500&auto=format&fit=crop",4.8,"302","₹150",null,null],
+      ["Whipping Cream","https://images.unsplash.com/photo-1563636619-e9143da7973b?q=80&w=500&auto=format&fit=crop",4.4,"48","₹190","₹220",14]
+    ]},
+  bakery:{ title:"Bakery", eyebrow:"04 · Bakehouse", desc:"Baked in-store from 6am — sourdough, croissants and cakes with nothing artificial.",
+    img:"https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=900&auto=format&fit=crop",
+    products:[
+      ["Artisan Bread","https://images.unsplash.com/photo-1608198093002-ad4e005484ec?q=80&w=500&auto=format&fit=crop",4.7,"168","₹185","₹230",20],
+      ["Butter Croissants (4)","https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=500&auto=format&fit=crop",4.8,"144","₹220",null,null],
+      ["Multigrain Loaf","https://images.unsplash.com/photo-1598373182133-52452f7691ef?q=80&w=500&auto=format&fit=crop",4.5,"77","₹160",null,null],
+      ["Chocolate Muffins (6)","https://images.unsplash.com/photo-1607958996333-41aef7caefaa?q=80&w=500&auto=format&fit=crop",4.6,"102","₹250","₹290",14],
+      ["Bagels (4)","https://images.unsplash.com/photo-1592151450143-c30062a4fe2c?q=80&w=500&auto=format&fit=crop",4.4,"58","₹190",null,null],
+      ["Cinnamon Rolls (4)","https://images.unsplash.com/photo-1583250524032-fe675f49ed8b?q=80&w=500&auto=format&fit=crop",4.7,"86","₹240",null,null]
+    ]},
+  beverages:{ title:"Beverages", eyebrow:"05 · Cellar", desc:"Cold-pressed juices, single-origin coffee and curated wines from boutique estates.",
+    img:"https://images.unsplash.com/photo-1437418747212-8d9709afab22?q=80&w=900&auto=format&fit=crop",
+    products:[
+      ["Premium Coffee","https://images.unsplash.com/photo-1517959105821-eaf2591984ca?q=80&w=500&auto=format&fit=crop",4.9,"412","₹520","₹630",17],
+      ["Fresh Juice","https://images.unsplash.com/photo-1622597467836-f3285f2131b8?q=80&w=500&auto=format&fit=crop",4.5,"143","₹150","₹180",16],
+      ["Sparkling Water (6)","https://images.unsplash.com/photo-1606168094336-48f31c5a8eb7?q=80&w=500&auto=format&fit=crop",4.3,"61","₹210",null,null],
+      ["Green Tea Box","https://images.unsplash.com/photo-1556679343-c7306c1976bc?q=80&w=500&auto=format&fit=crop",4.6,"94","₹290",null,null],
+      ["Almond Milk, 1L","https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?q=80&w=500&auto=format&fit=crop",4.4,"73","₹190","₹225",16],
+      ["Estate Red Wine","https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=500&auto=format&fit=crop",4.8,"58","₹1,450",null,null]
+    ]},
+  snacks:{ title:"Snacks", eyebrow:"06 · Pantry", desc:"Better-for-you snacking — small-batch, low-sugar, high-flavor.",
+    img:"https://images.unsplash.com/photo-1599490659213-e2b9527bd087?q=80&w=900&auto=format&fit=crop",
+    products:[
+      ["Mixed Nuts, 400g","https://images.unsplash.com/photo-1599599810769-bcde5a160d32?q=80&w=500&auto=format&fit=crop",4.7,"165","₹420","₹480",13],
+      ["Dark Chocolate Bar","https://images.unsplash.com/photo-1623660053975-cf75a8be0908?q=80&w=500&auto=format&fit=crop",4.8,"233","₹180",null,null],
+      ["Kettle Chips","https://images.unsplash.com/photo-1599490659213-e2b9527bd087?q=80&w=500&auto=format&fit=crop",4.4,"110","₹110",null,null],
+      ["Granola Bars (6)","https://images.unsplash.com/photo-1571748982800-fa51082c2224?q=80&w=500&auto=format&fit=crop",4.5,"88","₹240","₹270",11]
+    ]},
+  frozen:{ title:"Frozen Foods", eyebrow:"07 · Cold Store", desc:"Flash-frozen at peak freshness — dumplings, berries and ready meals.",
+    img:"https://images.unsplash.com/photo-1601000937957-13f3ee45b6cf?q=80&w=900&auto=format&fit=crop",
+    products:[
+      ["Wild Blueberries","https://images.unsplash.com/photo-1498557850523-fd3d118b962e?q=80&w=500&auto=format&fit=crop",4.6,"120","₹260",null,null],
+      ["Veg Dumplings (12)","https://images.unsplash.com/photo-1496116218417-1a781b1c416c?q=80&w=500&auto=format&fit=crop",4.5,"77","₹290","₹330",12],
+      ["Ice Cream Tub","https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?q=80&w=500&auto=format&fit=crop",4.7,"165","₹350",null,null]
+    ]},
+  organic:{ title:"Organic", eyebrow:"08 · Certified", desc:"Third-party certified organic across every department, clearly labelled.",
+    img:"https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=900&auto=format&fit=crop",
+    products:[
+      ["Organic Apples","https://images.unsplash.com/photo-1567306301408-9b74779a11af?q=80&w=500&auto=format&fit=crop",4.8,"312","₹180","₹220",18],
+      ["Organic Honey","https://images.unsplash.com/photo-1587049352846-4a222e784d38?q=80&w=500&auto=format&fit=crop",4.9,"201","₹380",null,null],
+      ["Organic Quinoa","https://images.unsplash.com/photo-1586201375761-83865001e31c?q=80&w=500&auto=format&fit=crop",4.6,"88","₹320","₹360",11]
+    ]},
+  personal:{ title:"Personal Care", eyebrow:"09 · Apothecary", desc:"Clean-label personal care, dermatologist reviewed.",
+    img:"https://images.unsplash.com/photo-1556228720-da4e85aef8a3?q=80&w=900&auto=format&fit=crop",
+    products:[
+      ["Botanical Soap Bar","https://images.unsplash.com/photo-1600857062241-98e5dba7f214?q=80&w=500&auto=format&fit=crop",4.6,"99","₹160",null,null],
+      ["Hand Cream","https://images.unsplash.com/photo-1556228852-80b6e9bb9b39?q=80&w=500&auto=format&fit=crop",4.5,"54","₹290","₹320",9]
+    ]},
+  household:{ title:"Household Essentials", eyebrow:"10 · Pantry", desc:"Considered home essentials — refillable, recyclable, built to last.",
+    img:"https://images.unsplash.com/photo-1583947581924-860bda6a26df?q=80&w=900&auto=format&fit=crop",
+    products:[
+      ["Olive Oil, 500ml","https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?q=80&w=500&auto=format&fit=crop",4.7,"229","₹890",null,null],
+      ["Reusable Tote","https://images.unsplash.com/photo-1597854408192-fa0c0c34a2ac?q=80&w=500&auto=format&fit=crop",4.4,"71","₹250",null,null]
+    ]}
+};
+
+const bestSellers = [
+  ["Organic Apples","https://images.unsplash.com/photo-1567306301408-9b74779a11af?q=80&w=500&auto=format&fit=crop",4.8,"312","₹180","₹220",18],
+  ["Premium Bananas","https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?q=80&w=500&auto=format&fit=crop",4.6,"204","₹90",null,null],
+  ["Fresh Milk, 1L","https://images.unsplash.com/photo-1550583724-b2692b85b150?q=80&w=500&auto=format&fit=crop",4.9,"540","₹78",null,null],
+  ["Artisan Bread","https://images.unsplash.com/photo-1608198093002-ad4e005484ec?q=80&w=500&auto=format&fit=crop",4.7,"168","₹185","₹230",20],
+  ["Imported Cheese","https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?q=80&w=500&auto=format&fit=crop",4.8,"96","₹640",null,null],
+  ["Premium Coffee","https://images.unsplash.com/photo-1517959105821-eaf2591984ca?q=80&w=500&auto=format&fit=crop",4.9,"412","₹520","₹630",17],
+  ["Olive Oil, 500ml","https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?q=80&w=500&auto=format&fit=crop",4.7,"229","₹890",null,null],
+  ["Fresh Juice","https://images.unsplash.com/photo-1622597467836-f3285f2131b8?q=80&w=500&auto=format&fit=crop",4.5,"143","₹150","₹180",16]
+];
+
+const dealsData = [
+  ["Estate Olive Oil + Sourdough","https://images.unsplash.com/photo-1574226516831-e1dff420e562?q=80&w=200&auto=format&fit=crop","BUNDLE · SAVE 22%","₹690","₹890"],
+  ["Wild Blueberries, 500g","https://images.unsplash.com/photo-1571212515416-fef01fc43637?q=80&w=200&auto=format&fit=crop","FLASH · 3 HRS LEFT","₹210","₹260"],
+  ["Single-Origin Roast","https://images.unsplash.com/photo-1517959105821-eaf2591984ca?q=80&w=200&auto=format&fit=crop","MEMBER ONLY · -18%","₹520","₹630"],
+  ["Imported Cheese Board","https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?q=80&w=200&auto=format&fit=crop","BUNDLE · SAVE 15%","₹640","₹750"],
+  ["Cold-Pressed Juice Pack","https://images.unsplash.com/photo-1622597467836-f3285f2131b8?q=80&w=200&auto=format&fit=crop","FLASH · TODAY ONLY","₹150","₹180"],
+  ["Artisan Sourdough Loaf","https://images.unsplash.com/photo-1608198093002-ad4e005484ec?q=80&w=200&auto=format&fit=crop","-20%","₹185","₹230"]
+];
+
+/* ===================== CART STATE ===================== */
+let cart = JSON.parse(localStorage.getItem('luxmart_cart') || '[]');
+let wishCount = parseInt(localStorage.getItem('luxmart_wish') || '0');
+
+function saveCart(){ localStorage.setItem('luxmart_cart', JSON.stringify(cart)); }
+
+function priceToNum(p){ return parseFloat(String(p).replace(/[₹,]/g,'')) || 0; }
+
+function addToCart(name, img, price, btnEl){
+  const existing = cart.find(i=>i.name===name);
+  if(existing){ existing.qty++; } else { cart.push({name, img, price, qty:1}); }
+  saveCart();
+  renderCartUI();
+  showToast(`${name} added to basket`);
+  if(btnEl){
+    btnEl.classList.add('added');
+    setTimeout(()=>btnEl.classList.remove('added'), 700);
+  }
+  pulseCartBadge();
+}
+
+function changeQty(name, delta){
+  const item = cart.find(i=>i.name===name);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty<=0) cart = cart.filter(i=>i.name!==name);
+  saveCart();
+  renderCartUI();
+}
+
+function removeItem(name){
+  cart = cart.filter(i=>i.name!==name);
+  saveCart();
+  renderCartUI();
+  showToast('Item removed from basket');
+}
+
+function cartTotal(){
+  return cart.reduce((sum,i)=>sum+priceToNum(i.price)*i.qty,0);
+}
+
+function fmt(n){ return '₹' + n.toLocaleString('en-IN'); }
+
+function pulseCartBadge(){
+  const b = document.getElementById('cartBadge');
+  b.style.transform='scale(1.4)';
+  setTimeout(()=>b.style.transform='scale(1)',220);
+}
+
+function renderCartUI(){
+  const count = cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartBadge').textContent = count;
+
+  // drawer
+  const di = document.getElementById('drawerItems');
+  if(cart.length===0){
+    di.innerHTML = `<div class="drawer-empty">Your basket is empty.<br>Find something fresh to add.</div>`;
+  } else {
+    di.innerHTML = cart.map(i=>`
+      <div class="drawer-item">
+        <img src="${i.img}" alt="${i.name}">
+        <div style="flex:1;">
+          <div class="di-name">${i.name}</div>
+          <div class="di-price">${i.price}</div>
+          <div class="qty-ctrl">
+            <button onclick="changeQty('${i.name.replace(/'/g,"\\'")}',-1)">−</button>
+            <span>${i.qty}</span>
+            <button onclick="changeQty('${i.name.replace(/'/g,"\\'")}',1)">+</button>
+          </div>
+        </div>
+        <button class="di-remove" onclick="removeItem('${i.name.replace(/'/g,"\\'")}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    `).join('');
+  }
+  document.getElementById('drawerTotal').textContent = fmt(cartTotal());
+
+  // cart page
+  const cp = document.getElementById('cartPageItems');
+  if(cart.length===0){
+    cp.innerHTML = `<div class="drawer-empty">Your basket is empty.</div>`;
+  } else {
+    cp.innerHTML = cart.map(i=>`
+      <div class="deal-card">
+        <img src="${i.img}" alt="${i.name}">
+        <div style="flex:1;">
+          <h4>${i.name}</h4>
+          <div class="price">${i.price} <span style="color:#9a958c; font-family:var(--sans); font-size:12px;">x ${i.qty}</span></div>
+          <div class="qty-ctrl">
+            <button onclick="changeQty('${i.name.replace(/'/g,"\\'")}',-1)">−</button>
+            <span>${i.qty}</span>
+            <button onclick="changeQty('${i.name.replace(/'/g,"\\'")}',1)">+</button>
+          </div>
+        </div>
+        <button class="di-remove" onclick="removeItem('${i.name.replace(/'/g,"\\'")}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="18" height="18"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    `).join('');
+  }
+  document.getElementById('cartPageTotal').textContent = fmt(cartTotal());
+}
+
+/* ===================== DRAWER / OVERLAY ===================== */
+function openDrawer(){
+  document.getElementById('drawer').classList.add('show');
+  document.getElementById('overlay').classList.add('show');
+}
+function closeDrawer(){
+  document.getElementById('drawer').classList.remove('show');
+  document.getElementById('overlay').classList.remove('show');
+}
+function closeAllOverlays(){ closeDrawer(); }
+
+/* ===================== TOASTS ===================== */
+function showToast(msg){
+  const wrap = document.getElementById('toastWrap');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span>${msg}</span>`;
+  wrap.appendChild(t);
+  requestAnimationFrame(()=>t.classList.add('show'));
+  setTimeout(()=>{ t.classList.remove('show'); setTimeout(()=>t.remove(),400); }, 2800);
+}
+
+function toggleWishToast(){
+  wishCount++;
+  localStorage.setItem('luxmart_wish', wishCount);
+  document.getElementById('wishNavBtn').classList.add('wish-active');
+  showToast('Saved to your wishlist');
+}
+
+/* ===================== QUICK VIEW MODAL ===================== */
+function openModal(name, img, price, rating, reviews){
+  document.getElementById('modalImg').src = img;
+  document.getElementById('modalImg').alt = name;
+  document.getElementById('modalName').textContent = name;
+  document.getElementById('modalPrice').textContent = price;
+  document.getElementById('modalDesc').textContent = `Hand-selected for LUXMART, ${name.toLowerCase()} arrives chilled and traceable to source — typically dispatched within 30 minutes of ordering.`;
+  document.getElementById('modalStars').innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21 7.5 13.5 2 9h7z"/></svg><span>${rating} (${reviews} reviews)</span>`;
+  const btn = document.getElementById('modalAddBtn');
+  btn.onclick = ()=>{ addToCart(name, img, price, btn); closeModal(); };
+  document.getElementById('modalOverlay').classList.add('show');
+}
+function closeModal(){ document.getElementById('modalOverlay').classList.remove('show'); }
+
+/* ===================== RENDER HELPERS ===================== */
+function productCard(p){
+  const [name, img, rating, reviews, price, oldPrice, discount] = p;
+  const safeName = name.replace(/'/g,"\\'");
+  return `
+  <div class="prod-card reveal in">
+    <div class="prod-img" onclick="openModal('${safeName}','${img}','${price}',${rating},'${reviews}')">
+      <img src="${img}" alt="${name}" loading="lazy">
+      ${discount ? `<div class="badge-discount">-${discount}%</div>` : ''}
+      <button class="wish-btn" onclick="event.stopPropagation(); this.classList.toggle('active'); toggleWishToast();" aria-label="Add to wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-8-4.8-8-11a5 5 0 019-3 5 5 0 019 3c0 6.2-8 11-8 11z"/></svg></button>
+      <div class="quickview-hint"><span>Quick view</span></div>
+    </div>
+    <div class="pname">${name}</div>
+    <div class="stars">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21 7.5 13.5 2 9h7z"/></svg>
+      <span>${rating} (${reviews})</span>
+    </div>
+    <div class="price-row">
+      <div class="price">${oldPrice ? `<del>${oldPrice}</del>` : ''}${price}</div>
+      <button class="add-btn" aria-label="Add to cart" onclick="addToCart('${safeName}','${img}','${price}', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+    </div>
+  </div>`;
+}
+
+const catMeta = {
+  fruits:{n:"01",label:"Orchard"}, vegetables:{n:"02",label:"Field"}, dairy:{n:"03",label:"Creamery"},
+  bakery:{n:"04",label:"Bakehouse"}, beverages:{n:"05",label:"Cellar"}, snacks:{n:"06",label:"Pantry"},
+  frozen:{n:"07",label:"Cold Store"}, organic:{n:"08",label:"Certified"}, personal:{n:"09",label:"Apothecary"},
+  household:{n:"10",label:"Pantry"}
+};
+
+function catCard(key, homeStyle){
+  const c = categories[key];
+  const m = catMeta[key];
+  return `
+  <a class="cat-card reveal in" onclick="showCategory('${key}')">
+    <img src="${c.img.replace('900','700')}" alt="${c.title}">
+    <div class="cat-label"><p class="eyebrow">${m.n} · ${m.label}</p><h3>${c.title}</h3></div>
+    <div class="cat-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+  </a>`;
+}
+
+function showCategory(key){
+  const c = categories[key];
+  if(!c) return;
+  document.getElementById('catBreadCurrent').textContent = c.title;
+  document.getElementById('catHeroImg').src = c.img;
+  document.getElementById('catHeroImg').alt = c.title;
+  document.getElementById('catEyebrow').textContent = catMeta[key].n + ' · ' + catMeta[key].label;
+  document.getElementById('catTitle').textContent = c.title;
+  document.getElementById('catDesc').textContent = c.desc;
+  document.getElementById('catProdGrid').innerHTML = c.products.map(productCard).join('');
+  goPage('category-page');
+}
+
+/* page router */
+function goPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el = document.getElementById(id);
+  if(el){ el.classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+}
+
+/* reveal on scroll */
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+},{threshold:.15});
+function observeReveals(){ document.querySelectorAll('.reveal:not(.in)').forEach(el=>obs.observe(el)); }
+
+/* provenance ticker */
+const harvest = [
+  ["Heirloom Tomatoes","Sonoma Valley, picked today"],
+  ["Alphonso Mangoes","Ratnagiri, picked yesterday"],
+  ["Raw Honey","Western Ghats apiary, this week"],
+  ["Burrata","Apulia, flown in overnight"],
+  ["Wild Blueberries","Himachal hills, picked today"],
+  ["Single-Origin Coffee","Coorg estate, roasted Tuesday"],
+  ["Free-range Eggs","Nilgiri farm, collected this morning"],
+  ["Sourdough","Baked in-store, 6am batch"]
+];
+function buildTicker(){
+  let html = '';
+  for(let i=0;i<2;i++){ harvest.forEach(h=>{ html += `<div class="ticker-item"><span class="dot"></span><b>${h[0]}</b> — ${h[1]}</div>`; }); }
+  document.getElementById('tickerTrack').innerHTML = html;
+}
+
+/* deal card with add to cart */
+function dealCard(d){
+  const [name,img,tag,price,oldPrice] = d;
+  const safeName = name.replace(/'/g,"\\'");
+  return `
+  <div class="deal-card reveal in">
+    <img src="${img}" alt="${name}">
+    <div><div class="deal-tag">${tag}</div><h4>${name}</h4><div class="price"><del>${oldPrice}</del>${price}</div></div>
+    <button class="add-btn deal-add" onclick="addToCart('${safeName}','${img}','${price}', this)" aria-label="Add to cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+  </div>`;
+}
+
+/* countdown */
+function startCountdown(hEl,mEl,sEl){
+  let total = 6*3600 + 42*60 + 17;
+  setInterval(()=>{
+    total = total>0 ? total-1 : 0;
+    const h = String(Math.floor(total/3600)).padStart(2,'0');
+    const m = String(Math.floor((total%3600)/60)).padStart(2,'0');
+    const s = String(total%60).padStart(2,'0');
+    if(hEl) hEl.textContent=h; if(mEl) mEl.textContent=m; if(sEl) sEl.textContent=s;
+  },1000);
+}
+
+/* ===================== INIT ===================== */
+document.addEventListener('DOMContentLoaded', ()=>{
+  buildTicker();
+
+  document.getElementById('prodGrid').innerHTML = bestSellers.map(productCard).join('');
+  document.getElementById('dealGrid').innerHTML = dealsData.map(dealCard).join('');
+  document.getElementById('dealGridFull').innerHTML = dealsData.map(dealCard).join('');
+
+  const catKeys = Object.keys(categories);
+  document.getElementById('homeCatGrid').innerHTML = catKeys.slice(0,6).map(k=>catCard(k)).join('');
+  document.getElementById('allCatGrid').innerHTML = catKeys.map(k=>catCard(k)).join('');
+
+  renderCartUI();
+  observeReveals();
+  startCountdown(document.getElementById('cdH'),document.getElementById('cdM'),document.getElementById('cdS'));
+  startCountdown(document.getElementById('cdH2'),document.getElementById('cdM2'),document.getElementById('cdS2'));
+});
+
+/* nav shadow on scroll */
+window.addEventListener('scroll', ()=>{
+  document.querySelector('header.nav').style.boxShadow = window.scrollY>10 ? '0 8px 24px -16px rgba(0,0,0,.15)' : 'none';
+});
+
+/* esc to close overlays */
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){ closeDrawer(); closeModal(); }
+});
+</script>
+</body>
+</html>
